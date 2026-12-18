@@ -14,27 +14,27 @@
   // User 1-27: ใส่ EXEC_URL เมื่อพร้อมใช้งาน; หากว่างจะแสดงข้อความแจ้งให้กำหนดค่า
   const USER_PAGES = Object.freeze({
     '1': Object.freeze({
-      EXEC_URL: '',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbz2xYJTCVoMa84XrTfpPCR9yNWivEGrBMTYDXlH_3j_nijo0VPDpEmSSSNATwU6Qb7j/exec',
       SEO_TITLE: 'ศกร.ระดับตำบลโคกลำพาน',
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลโคกลำพาน'
     }),
     '2': Object.freeze({
-      EXEC_URL: '',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbytXKjXR7Pg17hs_3wyVj43K5iflBR5VDv8QYZ7I_dK342v_-SYgDXil-PTYmKXSk52QA/exec',
       SEO_TITLE: 'ศกร.ระดับคำบลเขาสามยอด2',
       SEO_DESCRIPTION: 'ศกร.ระดับคำบลเขาสามยอด2'
     }),
     '3': Object.freeze({
-      EXEC_URL: '',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbzKOU9BMJzqrFh7mtHKutXuO0rRS306t1GrznCcFauVGE3AsPEQLuanm6RI4fprgOwEiQ/exec',
       SEO_TITLE: 'ศกร.ระดับตำบลกกโก',
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลกกโก'
     }),
     '4': Object.freeze({
-      EXEC_URL: '',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxf0dGFyPTpYTIlq66u5z9YXmLcqCK2kxb6CtWFHE7ledjf34W5bSUkaIFKdJH_BFA6/exec',
       SEO_TITLE: 'ศกร.ระดับตำบลสี่คลอง',
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลสี่คลอง'
     }),
     '5': Object.freeze({
-      EXEC_URL: '',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbwrd4tb0Zo0z64023JGRnr22igqAoJwTuK4ciTKa-MzwDJiKIWpA4kRkTQSeMUZlfcN/exec',
       SEO_TITLE: 'ศกร.ระดับตำบลโก่งธนู',
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลโก่งธนู'
     }),
@@ -219,16 +219,16 @@
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศกร.ระดับตำบลโคกลำพาน",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbzVESG6ro4glm24VWsOxU88EyipgJAt1wc02IrWywbr2tDvTCeBobRr_QumiPSPbEXW/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbz2xYJTCVoMa84XrTfpPCR9yNWivEGrBMTYDXlH_3j_nijo0VPDpEmSSSNATwU6Qb7j/exec",
       CACHE_PREFIX: "LP360:TAMBOL:KHOKLAMPHAN:"
     }),
     "kokko": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศกร.ระดับตำบลกกโก",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbzhwhKq5ihAx2_BKbgFMs7VgdjGtTA3aelpdoE3AZf4ACZYzQ58IV7CL58vyATFNfLe/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbzKOU9BMJzqrFh7mtHKutXuO0rRS306t1GrznCcFauVGE3AsPEQLuanm6RI4fprgOwEiQ/exec",
       CACHE_PREFIX: "LP360:TAMBOL:KOKKO:"
     }),
     "talung": Object.freeze({
@@ -251,8 +251,8 @@
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศกร.ระดับตำบลเขาสามยอด 2",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbxzDsbvymcju5FoIGWpR9DQK4ePzfL_gLU7yQ-nNvIQel83BEHZ1fJbGPFQkXH5k8cn/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbytXKjXR7Pg17hs_3wyVj43K5iflBR5VDv8QYZ7I_dK342v_-SYgDXil-PTYmKXSk52QA/exec",
       CACHE_PREFIX: "LP360:TAMBOL:KHAOSAMYOT2:"
     }),
     "thakhae": Object.freeze({
@@ -339,8 +339,8 @@
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศกร.ระดับตำบลสี่คลอง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbyf2PqfH_3QBn2phu41IPCN3tXgHjTGVZ8Dy8eSq9QMforUq7WEXmoVFCNWLFcafB9xDg/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbxf0dGFyPTpYTIlq66u5z9YXmLcqCK2kxb6CtWFHE7ledjf34W5bSUkaIFKdJH_BFA6/exec",
       CACHE_PREFIX: "LP360:TAMBOL:SIKHLONG:"
     }),
     "thalechupsorn-mueanglopburi": Object.freeze({
@@ -371,8 +371,8 @@
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศกร.ระดับตำบลโก่งธนู",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbxPHjkWJ767YyqM9EoekNg7IQ2yg9uDG0MeyfN19jyJNmTRQ6vvjFEyz0A53d7Vxc9I/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbwrd4tb0Zo0z64023JGRnr22igqAoJwTuK4ciTKa-MzwDJiKIWpA4kRkTQSeMUZlfcN/exec",
       CACHE_PREFIX: "LP360:TAMBOL:KONGTHANU:"
     }),
     librarylopburi1: Object.freeze({
