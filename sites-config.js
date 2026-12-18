@@ -155,8 +155,8 @@
       SITE_TYPE: 'DISTRICT',
       SEO_TITLE: "เว็บไซต์ สกร.ระดับอำเภอเมืองลพบุรี",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอเมืองลพบุรี",
-      MAIN_EXEC_URL: '',
-      STUDENT_PROFILE_EXEC_URL: '',
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbz-UQIvh4DDTrq60ZNuJVZDUAXtOBWxdJ0eS8OeaGZuuFEtohEcZtKvyLXQOUrv-JXgVg/exec',
+      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbzTMLwTEQHi7_NbEiSmt7DyfU-cJdpm4TVq-O8VDtPs60IuneCUcBpDqHkWApjpJ48/exec',
       CACHE_PREFIX: 'LP360:DISTRICT:ROOT:'
     }),
     "thalechupsorn": Object.freeze({
