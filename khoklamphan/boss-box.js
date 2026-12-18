@@ -1,3 +1,5 @@
+/* Wait for /exec in sites-config.js. */
+if (window.APP_CONFIG?.API_URL) {
 (() => {
   'use strict';
 
@@ -267,6 +269,7 @@
   }
 
   async function loadBossPopup() {
+    if (window.LP360_PUBLIC_HOME?.boss && !document.getElementById('bossTrack')) renderLegacyBoss(normalizeBoss({boss:window.LP360_PUBLIC_HOME.boss}));
     try {
       let result;
       if (window.SiteFast) {
@@ -300,3 +303,5 @@
     loadTeam();
   });
 })();
+
+}

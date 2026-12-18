@@ -7,6 +7,8 @@
   var pending = null;
   var activeTemplate = templateName();
   var panelOpen = false;
+  // Shared state: used by initialization, asynchronous callbacks and the editor.
+  var savingHero=false, unsavedHero=false;
   var drag = null;
   var lastHeroImageUrl = '';
   var overlayObserver = null;
@@ -234,11 +236,15 @@
       committed=clone(cfg);
       if(cfg.configured) writeCache(t,cfg); else clearCache(t);
       applyConfig(cfg);
+      window.LP360_V4?.mark('heroStyle');
       return true;
     }
     if(adoptCritical(window.LP360_UI_CRITICAL_DATA)) return;
+    var bootCached=window.LP360_V4?null:readCache(activeTemplate);
+    if(bootCached){committed=normalizeConfig(bootCached);applyConfig(committed);}
     if(window.LP360_UI_CRITICAL_PROMISE && typeof window.LP360_UI_CRITICAL_PROMISE.then==='function'){
       window.LP360_UI_CRITICAL_PROMISE.then(function(data){
+        if(panelOpen || savingHero || !data || data.source==='preview' || data.source==='error') return;
         activeTemplate=templateName();
         adoptCritical(data);
       }).catch(function(e){console.warn('hero critical setting:',e);});
@@ -259,7 +265,6 @@
     var overlayOpacity=document.getElementById('heroOverlayOpacity');
     var overlayModeButtons=panel.querySelectorAll('[data-hero-overlay-mode]');
 
-    var savingHero=false, unsavedHero=false;
     function setHeroSaving(value){ savingHero=value; saveBtn.disabled=value; saveBtn.classList.toggle('is-saving',value); saveBtn.setAttribute('aria-busy',value?'true':'false'); closeBtn.disabled=value; cancelBtn.disabled=value; }
   function showUnsavedWarning(){
     var existing=document.getElementById('lp360UnsavedWarning');
@@ -340,9 +345,21 @@
     var next=templateName(e&&e.detail&&e.detail.template); activeTemplate=next;
     if(panelOpen && (savingHero || unsavedHero)) return;
     if(panelOpen){ var p=document.getElementById('heroContentEditorPanel'); if(p)p.hidden=true; panelOpen=false; document.body.classList.remove('hero-content-editing'); pending=null; }
+    if(window.LP360_V4&&e.detail&&e.detail.source==='critical') return;
     var cached=readCache(next); committed=cached?normalizeConfig(cached):{configured:false,template:next}; applyConfig(committed);
+    if(e.detail && e.detail.source==='critical') return; // initial promise already carries hero settings
     setTimeout(function(){fetchSetting(next).catch(function(err){console.warn('hero content setting:',err);});},40);
   });
 
+  window.addEventListener('lp360:hybrid-ui-applied',function(e){
+    if(panelOpen||savingHero||!e.detail||e.detail.source!=='server')return;
+    var t=templateName(e.detail.template);
+    if(t!==templateName())return;
+    activeTemplate=t;
+    var cfg=normalizeConfig(e.detail.hero||{configured:false,template:t});
+    committed=clone(cfg);
+    if(cfg.configured)writeCache(t,cfg);else clearCache(t);
+    applyConfig(cfg);
+  });
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){applyInitial();setupUi();},{once:true}); else {applyInitial();setupUi();}
 })();

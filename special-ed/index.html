@@ -2,8 +2,8 @@
 
 <html lang="th">
 <head>
-  <script src="../sites-config.js?v=20260930-central-2"></script>
-  <script src="../site-bootstrap.js?v=20260930-isolation-2"></script>
+  <script src="../sites-config.js?v=20261218-lopburi-fast-v5.1"></script>
+  <script src="../site-bootstrap.js?v=20261218-lopburi-fast-v5.1"></script>
 
     <script src="app-config.js?v=20260901-central-api-1"></script>
 <meta charset="UTF-8" />
@@ -25,16 +25,41 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+  <style id="lp360-fast-v4-gate-style">
+  #lp360V4Skeleton{display:none}
+  html.lp360-v4-ui-pending body>.announcement,
+  html.lp360-v4-ui-pending body>.site-header,
+  html.lp360-v4-ui-pending body>main,
+  html.lp360-v4-ui-pending body>footer,
+  html.lp360-v4-top-pending .announcement,
+  html.lp360-v4-top-pending .site-header,
+  html.lp360-v4-top-pending #home {
+    opacity:0!important; visibility:hidden!important; pointer-events:none!important;
+  }
+  html.lp360-v4-top-pending #lp360V4Skeleton{
+    display:block!important;position:absolute;top:0;left:0;right:0;z-index:999;
+    background:#f7f8fa;color:#334155;box-sizing:border-box;padding:20px 5% 24px;
+    font:15px system-ui,sans-serif;min-height:300px;
+  }
+  #lp360V4Skeleton .lp360-v4-shell-nav{height:35px;max-width:65%;border-radius:9px;background:#dce1e7;margin:4px 0 18px}
+  #lp360V4Skeleton .lp360-v4-shell-hero{height:clamp(180px,26vw,380px);background:#e4e8ed;border-radius:16px}
+  #lp360V4Status{margin:12px 0 0;text-align:center}
+  #lp360V4Retry{display:block;margin:10px auto 0;padding:8px 18px;border:1px solid #cbd5e1;background:white;border-radius:8px;cursor:pointer}
+  #lp360V4Retry[hidden]{display:none!important}
+</style>
+<script type="application/json" id="lp360-public-home">null</script>
+<!-- LP360_V5_PREPAINT -->
+<script src="fast-v5.js?v=20261218-lopburi-fast-v5.1"></script>
+
   <script>
-    // FIRST-LOAD FAST 2026-09-17
-    // 1) homecritical เริ่มพร้อม <head> เพื่อให้ Hero เริ่มดาวน์โหลดก่อน homefast ชุดใหญ่
-    // 2) preload Hero ล่าสุดจาก cache ทันทีในครั้งถัดไป
-    // 3) homefast เดิมยังทำงานต่อครบทุก section
+    // FAST V4: preload เฉพาะ Hero จากข้อมูลที่ตรวจสอบล่าสุดแล้ว
     (function () {
-      var NS = "LP360:TAMBOL:BANG_RAK:";
+      var NS = window.APP_CONFIG.CACHE_PREFIX;
       var API = window.APP_CONFIG.API_URL;
-      var cacheKey = NS + 'SITE_FAST:homefast-v15-seo-t3t4-20261004';
-      var heroKey = NS + 'CRITICAL_IMAGE:hero-v1';
+      if (!API) return;
+      var endpointKey = encodeURIComponent(API);
+      var cacheKey = NS + 'SITE_FAST:homefast-v17:' + encodeURIComponent(API);
       var maxAge = 24 * 60 * 60 * 1000;
       var admin = false;
       try { admin = Boolean(sessionStorage.getItem(NS + 'mysiteAdminToken')); } catch (_) {}
@@ -218,90 +243,19 @@
         if (window.LP360HeroProgress) window.LP360HeroProgress.imageReady(url);
       }
 
-      function startHero(url) {
-        if (!url) {
-          if (window.LP360HeroProgress) window.LP360HeroProgress.imageReady('');
-          return;
-        }
-        window.__SITE_HERO_FAST_URL = url;
-        showHeroProgress(url);
-        var img = new Image();
-        try { img.fetchPriority = 'high'; img.decoding = 'async'; } catch (_) {}
-        img.onload = function () {
-          var apply = function () {
-            var overlay = document.getElementById('websiteHeroOverlay');
-            if (!overlay) return;
-            if (window.__SITE_HERO_FAST_URL !== url) return;
-            overlay.style.backgroundImage = 'linear-gradient(90deg,rgba(5,28,44,.96) 0%,rgba(5,28,44,.79) 40%,rgba(5,28,44,.1) 78%),url("' + url.replace(/"/g, '%22') + '")';
-            overlay.style.backgroundSize = 'cover';
-            overlay.style.backgroundPosition = 'center';
-            overlay.style.backgroundRepeat = 'no-repeat';
-            overlay.classList.add('website-hero-ready');
-            finishHeroProgress(url);
-          };
-          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
-          else apply();
-        };
-        img.onerror = function () {
-          var apply = function () {
-            var overlay = document.getElementById('websiteHeroOverlay');
-            if (!overlay) return;
-            overlay.classList.add('website-hero-ready');
-            finishHeroProgress(url);
-          };
-          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
-          else apply();
-        };
-        img.src = url;
+      function showHero(payload) {
+        if (!payload || payload.success === false) return;
+        var data = payload.data || payload;
+        var hero = optimizedImage(data.images && data.images.heroImage, window.innerWidth<=768 ? 960 : 1800);
+        if(hero) preloadImage(hero);
       }
-
-      var cachedHero = '';
-      try { cachedHero = localStorage.getItem(heroKey) || ''; } catch (_) {}
-      if (cachedHero) { preloadImage(cachedHero); startHero(cachedHero); }
-
-      // Critical request ใช้เฉพาะครั้งแรก/โหมดผู้ดูแล; ครั้งถัดไปใช้ Hero cache ทันที
-      window.__SITE_HOMECRITICAL_PREFETCH = (!cachedHero || admin) ? fetch(API + '?mode=homecritical', {
-        method: 'GET', cache: 'default', credentials: 'omit'
-      }).then(function (response) {
-        return response.ok ? response.json() : null;
-      }).then(function (result) {
-        var data = result && result.success !== false ? (result.data || result) : null;
-        if (!data) return result;
-        var hero = optimizedImage(data.heroImage, 1800);
-        if (hero) {
-          preloadImage(hero);
-          startHero(hero);
-          try { localStorage.setItem(heroKey, hero); } catch (_) {}
-        }
-        return result;
-      }).catch(function () { return null; }) : Promise.resolve(null);
-
-      function hasUsable(storage) {
-        if (!storage) return false;
-        try {
-          var saved = JSON.parse(storage.getItem(cacheKey) || 'null');
-          return Boolean(saved && saved.savedAt && (Date.now() - saved.savedAt <= maxAge));
-        } catch (_) { return false; }
-      }
-
-      if (!admin && (hasUsable(window.sessionStorage) || hasUsable(window.localStorage))) return;
-
-      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
-      window.__SITE_HOMEFAST_PREFETCH = fetch(API + '?mode=homefast',
-        { method: 'GET', cache: 'default', credentials: 'omit', signal: controller ? controller.signal : undefined }
-      ).then(function (response) {
-        return response.ok ? response.json() : null;
-      }).then(function (result) {
-        return result;
-      }).catch(function () {
-        return null;
-      }).finally(function () {
-        if (timer) clearTimeout(timer);
-      });
+      if(window.LP360_V4)window.LP360_V4.getPart('images')
+        .then(function(images){showHero({data:{images:images}});})
+        .catch(function(){window.LP360_V4.homePromise.then(showHero).catch(function(){});});
+      // The live renderer is the sole writer of the header background in FAST V4.
     })();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
   #websiteHeroOverlay {
     opacity: 1;
@@ -398,18 +352,26 @@
 
   <link rel="stylesheet" href="template-switcher.css?v=20260924-ui-3">
   <script>window.LP360_TEMPLATE_SITE="tambon";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:TAMBOL:BANG_RAK:mysiteAdminToken";</script>
-  <script src="template-switcher.js?v=20260925-template5-remove-learning-v1"></script>
+  <script src="template-switcher.js?v=20261218-lopburi-fast-v5.1"></script>
   <link id="templateColorStyle" rel="stylesheet" href="template-color.css?v=20260924-three-areas-2">
-  <script defer src="template-color.js?v=20260924-six-palettes-2"></script>
+  <script defer src="template-color.js?v=20261218-lopburi-fast-v5.1"></script>
   <link rel="stylesheet" href="hero-content-editor.css?v=20260924-tight-autosize-1">
-  <script defer src="hero-content-editor.js?v=20260924-tight-autosize-1"></script>
-  <link id="lpSweetAlertTemplate1Css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <script defer src="hero-content-editor.js?v=20261218-lopburi-fast-v5.1"></script>
+  <link id="lpSweetAlertTemplate1Css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="responsive-nav-services.css?v=20261003-navhero-1">
   <link rel="stylesheet" href="site-header-responsive-overflow.css?v=20261003-section-sync-2">
   <link rel="stylesheet" href="popup-admin.css?v=20261004-popup-admin-6">
   <link rel="stylesheet" href="popup-user.css?v=20261004-popup-user-1">
 </head>
 <body class="website-data-loading theme-v2">
+<div id="lp360V4Skeleton" role="status" aria-live="polite">
+  <div class="lp360-v4-shell-nav" aria-hidden="true"></div>
+  <div class="lp360-v4-shell-hero" aria-hidden="true"></div>
+  <p id="lp360V4Status">กำลังโหลดข้อมูลล่าสุด...</p>
+  <button id="lp360V4Retry" type="button" hidden>ลองใหม่</button>
+</div>
+
+  
   <div id="adminLoginModal" class="admin-login-modal" hidden>
     <form id="adminLoginForm" class="admin-login-card" autocomplete="on">
       <button id="adminLoginClose" class="admin-login-close" type="button" aria-label="ปิด">&times;</button>
@@ -454,7 +416,7 @@
     <div class="container announcement-inner">
       <a class="brand brand-light" href="#home" aria-label="Book Store home">
         <span class="brand-icon" data-website-brand-icon></span>
-        <span data-website-brand-name>.</span>
+        <span data-website-brand-name>ครูผู้สอนคนพิการ</span>
       </a>
       <p id="announcementText" hidden></p>
       <div class="announcement-mobile-center">
@@ -488,7 +450,7 @@
 
     <a class="brand" href="#home" aria-label="หน้าหลัก">
       <span class="brand-icon" data-website-brand-icon></span>
-      <span data-website-brand-name></span>
+      <span data-website-brand-name>ครูผู้สอนคนพิการ</span>
     </a>
 
     <nav class="main-nav" aria-label="เมนูหลัก">
@@ -580,7 +542,7 @@
       </div>
       <div class="container hero-content">
         <div id="heroKickerText" class="eyebrow" hidden></div>
-        <h1 id="heroTitleText" hidden></h1>
+        <h1 id="heroTitleText">ครูผู้สอนคนพิการ</h1>
         <p id="heroDescriptionText" hidden></p>
 
       </div>
@@ -1009,7 +971,7 @@
   <footer id="contact" class="footer">
     <div class="container footer-inner">
       <div>
-        <a class="brand brand-light" href="#home"><span class="brand-icon" data-website-brand-icon>B</span><span data-website-brand-name>.</span></a>
+        <a class="brand brand-light" href="#home"><span class="brand-icon" data-website-brand-icon>B</span><span data-website-brand-name>ครูผู้สอนคนพิการ</span></a>
         <p id="footerOrganization" class="footer-organization" hidden></p>
         <p id="footerDescription" hidden></p>
       </div>
@@ -1363,8 +1325,8 @@
     </div>
   </div>
 
-  <script defer src="button-section.js?v=20260922-ui-cleanup-1"></script>
-  <script defer src="index-fast.js?v=20261020-news-blur-v1"></script>
+  <script defer src="button-section.js?v=20261218-lopburi-fast-v5.1"></script>
+  <script defer src="index-fast.js?v=20261218-lopburi-fast-v5.1"></script>
   <script defer src="readbook-box.js?v=20260919-readbook-1"></script>
   <button id="templateSwitcherButton" class="admin-only template-switcher-fixed-button" type="button" aria-haspopup="dialog" aria-controls="templateSwitcherModal"><i class="fa-solid fa-palette" aria-hidden="true"></i>เปลี่ยน Template</button>
 

@@ -45,7 +45,7 @@ function parseConfig(source) {
   const sitesBlock = extractConstObject(source, 'SITES');
   const userBlock = extractConstObject(source, 'USER_PAGES');
   const sites = parseObjectFreezeEntries(sitesBlock).map(x => ({
-    kind:'site', key:x.key, title:readProp(x.body,'SEO_TITLE'), description:readProp(x.body,'SEO_DESCRIPTION')
+    kind:'site', key:x.key, type:readProp(x.body,'SITE_TYPE'), title:readProp(x.body,'SEO_TITLE'), description:readProp(x.body,'SEO_DESCRIPTION')
   }));
   const users = parseObjectFreezeEntries(userBlock).map(x => ({
     kind:'user', key:x.key, title:readProp(x.body,'SEO_TITLE'), description:readProp(x.body,'SEO_DESCRIPTION'), exec:readProp(x.body,'EXEC_URL')
@@ -58,6 +58,9 @@ function sitePath(key) { return key==='district' ? path.join(root,'index.html') 
 function userPath(key) { return path.join(root,'user',`${key}.html`); }
 function updateHtml(html, title, description, icon) {
   const safeTitle=htmlText(title), safeDesc=attr(description), safeIcon=attr(icon);
+  // Keep the first-paint placeholder current when the central title changes.
+  html=html.replace(/(<span data-website-brand-name>)[^<]*(<\/span>)/g, (_,open,close)=>open+safeTitle+close);
+  html=html.replace(/(<h1 id="heroTitleText">)[^<]*(<\/h1>)/g, (_,open,close)=>open+safeTitle+close);
   const titleTag=`<title data-lp360-config-seo="title">${safeTitle}</title>`;
   const descTag=`<meta name="description" content="${safeDesc}" data-lp360-config-seo="description" />`;
   if (/<title(?:\s[^>]*)?>[\s\S]*?<\/title>/i.test(html)) html=html.replace(/<title(?:\s[^>]*)?>[\s\S]*?<\/title>/i,titleTag);
@@ -89,17 +92,23 @@ const source=await fs.readFile(configPath,'utf8');
 const cfg=parseConfig(source);
 if (!cfg.sites.length) throw new Error('ไม่พบ SITES ใน sites-config.js');
 if (!cfg.icon) throw new Error('GLOBAL_ICON_URL ว่างใน sites-config.js');
-let changed=0, failed=0;
+let changed=0;
 for (const item of [...cfg.sites,...cfg.users]) {
   const file=item.kind==='site' ? sitePath(item.key) : userPath(item.key);
   try { await fs.access(file); } catch { console.log(`[skip] ${item.kind}:${item.key}: ไม่มี ${path.relative(root,file)}`); continue; }
-  if (!item.title || !item.description) {
-    console.error(`[error] ${item.kind}:${item.key}: config ไม่ครบ`); failed++; continue;
-  }
+  const defaultSiteTitles = {
+    DISTRICT: 'เว็บไซต์ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอ',
+    TAMBOL: 'เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล',
+    LIBRARY: 'เว็บไซต์ห้องสมุดประชาชน'
+  };
+  const fallback = item.kind === 'user'
+    ? `Learning Platform 360 — User ${item.key}`
+    : defaultSiteTitles[item.type];
+  const title = item.title || fallback;
+  const description = item.description || fallback;
   const before=await fs.readFile(file,'utf8');
-  const after=updateHtml(before,item.title,item.description,cfg.icon);
-  if (after!==before) { await fs.writeFile(file,after,'utf8'); changed++; console.log(`[updated] ${item.kind}:${item.key}: ${item.title}`); }
+  const after=updateHtml(before,title,description,cfg.icon);
+  if (after!==before) { await fs.writeFile(file,after,'utf8'); changed++; console.log(`[updated] ${item.kind}:${item.key}: ${title}`); }
   else console.log(`[unchanged] ${item.kind}:${item.key}`);
 }
-console.log(`Static metadata/icon from sites-config complete: changed=${changed}, failed=${failed}`);
-if (failed) process.exitCode=1;
+console.log(`Static metadata/icon from sites-config complete: changed=${changed}`);

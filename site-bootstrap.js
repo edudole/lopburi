@@ -6,6 +6,7 @@
   'use strict';
   const cfg = window.APP_CONFIG || {};
   const prefix = String(cfg.CACHE_PREFIX || 'LP360:UNKNOWN:');
+  const basePrefix = String(cfg.BASE_CACHE_PREFIX || prefix);
   const siteType = String(cfg.SITE_TYPE || 'UNKNOWN');
   const siteKey = String(cfg.SITE_KEY || 'unknown');
 
@@ -13,6 +14,7 @@
     const key = String(input == null ? '' : input);
     if (!key.startsWith('LP360:')) return key;
     if (key.startsWith(prefix)) return key;
+    if (basePrefix !== prefix && key.startsWith(basePrefix)) return prefix + key.slice(basePrefix.length);
 
     let m;
     // Old site-scoped keys: convert to this site's namespace.
@@ -54,4 +56,25 @@
   try { patchStoragePrototype(); } catch (_) {}
   window.LP360_STORAGE_KEY = canonicalKey;
   window.LP360_SITE_IDENTITY = Object.freeze({ siteKey, siteType, cachePrefix: prefix });
+  if (!cfg.API_URL) {
+    const originalFetch = window.fetch;
+    if (typeof originalFetch === 'function') window.fetch = function(input, options) {
+      const raw = typeof input === 'string' ? input : (input?.url || String(input || ''));
+      try {
+        const url = new URL(raw, location.href);
+        if (url.origin === location.origin && (!raw || /^\s*\?/.test(raw) || url.searchParams.has('mode') || url.searchParams.has('action')))
+          return Promise.reject(new Error('LP360: MAIN_EXEC_URL is empty'));
+      } catch (_) {}
+      return originalFetch.call(this, input, options);
+    };
+    document.addEventListener('DOMContentLoaded', function() {
+      if (!document.getElementById('websiteHeroOverlay')) return;
+      document.body.classList.remove('website-data-loading');
+      const notice = document.createElement('div');
+      notice.setAttribute('role','status');
+      notice.style.cssText='padding:12px 16px;background:#fff4d5;color:#5c460e;text-align:center;font:14px system-ui,sans-serif;';
+      notice.textContent = 'ยังไม่ได้กำหนด MAIN_EXEC_URL ของ ' + siteKey + ' ใน sites-config.js';
+      document.body.prepend(notice);
+    }, { once: true });
+  }
 })();

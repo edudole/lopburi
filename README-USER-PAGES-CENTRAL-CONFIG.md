@@ -13,7 +13,7 @@
 
 ```js
 '2': Object.freeze({
-  EXEC_URL: 'https://script.google.com/macros/s/XXXXX/exec',
+  EXEC_URL: '',
   SEO_TITLE: 'ชื่อหน้า 2',
   SEO_DESCRIPTION: 'คำอธิบายหน้า 2'
 })

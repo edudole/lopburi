@@ -1,3 +1,5 @@
+/* Wait for /exec in sites-config.js. */
+if (window.APP_CONFIG?.API_URL) {
 (() => {
   'use strict';
 
@@ -205,7 +207,7 @@
     if (initialized) return;
     initialized = true;
     bindBookControls();
-    loadBooks();
+    if(window.SiteFast)window.SiteFast.whenNear("featured",loadBooks,"400px 0px");else loadBooks();
   }
 
   document.addEventListener('book-admin-updated', loadBooks);
@@ -213,3 +215,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once:true });
   else init();
 })();
+
+}
