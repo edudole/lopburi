@@ -379,14 +379,14 @@
       SITE_TYPE: 'LIBRARY',
       SEO_TITLE: 'ห้องสมุดประชาชนจังหวัดลพบุรี',
       SEO_DESCRIPTION: 'ห้องสมุดประชาชนจังหวัดลพบุรี',
-      MAIN_EXEC_URL: '',
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbyophYK2laHs8LYhT6JhW-OXZ2FRML-NIEEYDRTtJUuLQHk41wp2eZydBMroaajye13Vw/exec',
       CACHE_PREFIX: 'LP360:LIBRARY:LOPBURI1:'
     }),
     librarylopburi2: Object.freeze({
       SITE_TYPE: 'LIBRARY',
       SEO_TITLE: 'ห้องสมุดประชาชน เฉลิมราชกุมารี อําเภอเมืองลพบุรี',
       SEO_DESCRIPTION: 'ห้องสมุดประชาชน เฉลิมราชกุมารี อําเภอเมืองลพบุรี',
-      MAIN_EXEC_URL: '',
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbybpUwppgZ6Sdy3uT9QD7EW_CgiW_uy_27j7A1Hd7evpYSGgRXQVGLE7IIbK3JWIUYkhQ/exec',
       CACHE_PREFIX: 'LP360:LIBRARY:LOPBURI2:'
     }),
   });
